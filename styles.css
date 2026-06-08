@@ -1,0 +1,413 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #101418;
+  color: #f7fbff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#game-shell {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  min-width: 320px;
+}
+
+#game-shell {
+  position: relative;
+  background: #79c8df;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+#garage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: linear-gradient(180deg, rgba(9, 14, 18, 0.2), rgba(9, 14, 18, 0.72));
+  transition: opacity 180ms ease, visibility 180ms ease;
+}
+
+#garage.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.garage-panel {
+  width: min(720px, 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: clamp(18px, 4vw, 32px);
+  background: rgba(15, 20, 24, 0.82);
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(12px);
+}
+
+.eyebrow,
+.label {
+  margin: 0;
+  color: #b9c8d2;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 8px 0 20px;
+  font-size: clamp(2rem, 7vw, 4.8rem);
+  line-height: 0.95;
+  letter-spacing: 0;
+}
+
+.car-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.car-card {
+  min-height: 172px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  padding: 14px;
+  color: #f7fbff;
+  background: #1b2528;
+  text-align: left;
+  cursor: pointer;
+}
+
+.car-card[aria-pressed="true"] {
+  border-color: #ffffff;
+  background: #22323a;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.22);
+}
+
+.mini-car {
+  position: relative;
+  width: 100%;
+  height: 92px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, transparent 48%, rgba(255, 226, 106, 0.9) 48% 52%, transparent 52%),
+    linear-gradient(#222b31 0 0) center / 100% 52% no-repeat,
+    linear-gradient(#5c8a51, #3f6948);
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.mini-car span {
+  position: absolute;
+  display: block;
+}
+
+.mini-shadow {
+  left: 15%;
+  right: 14%;
+  bottom: 14px;
+  height: 13px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.38);
+  filter: blur(2px);
+}
+
+.mini-body {
+  left: 20%;
+  bottom: 25px;
+  width: 62%;
+  height: 25px;
+  border-radius: 3px 13px 5px 4px;
+  background: var(--car-color);
+  transform: skewX(-9deg);
+  box-shadow: inset -18px 0 rgba(0, 0, 0, 0.12);
+}
+
+.mini-hood {
+  left: 54%;
+  bottom: 42px;
+  width: 28%;
+  height: 13px;
+  background: var(--car-color);
+  transform: skewX(-19deg);
+}
+
+.mini-cabin {
+  left: 34%;
+  bottom: 47px;
+  width: 28%;
+  height: 22px;
+  border-radius: 4px 8px 2px 2px;
+  background: #10191d;
+  transform: skewX(-12deg);
+  border: 2px solid rgba(255, 255, 255, 0.28);
+}
+
+.mini-stripe {
+  left: 25%;
+  bottom: 39px;
+  width: 55%;
+  height: 5px;
+  background: var(--accent-color);
+  transform: skewX(-9deg);
+}
+
+.mini-spoiler {
+  left: 17%;
+  bottom: 54px;
+  width: 19%;
+  height: 6px;
+  background: var(--accent-color);
+  transform: skewX(-16deg);
+}
+
+.mini-wheel {
+  bottom: 17px;
+  width: 22px;
+  height: 22px;
+  border: 5px solid #121619;
+  border-radius: 50%;
+  background: #7f8990;
+}
+
+.mini-wheel.front {
+  right: 18%;
+}
+
+.mini-wheel.rear {
+  left: 23%;
+}
+
+.mini-car.wedge .mini-body {
+  height: 22px;
+  border-radius: 4px 18px 4px 5px;
+  transform: skewX(-18deg);
+}
+
+.mini-car.wedge .mini-cabin {
+  left: 40%;
+  width: 22%;
+  height: 18px;
+  bottom: 44px;
+}
+
+.mini-car.wedge .mini-spoiler {
+  height: 4px;
+  bottom: 50px;
+}
+
+.mini-car.rally .mini-body {
+  border-radius: 4px;
+  transform: skewX(-5deg);
+}
+
+.mini-car.rally .mini-cabin {
+  left: 36%;
+  height: 24px;
+  transform: skewX(-6deg);
+}
+
+.car-card strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.car-card span {
+  display: block;
+  margin-top: 4px;
+  color: #b9c8d2;
+  font-size: 0.82rem;
+}
+
+#start-game {
+  width: 100%;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 8px;
+  padding: 14px 18px;
+  color: #101418;
+  background: #ffe26a;
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+#hud {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  pointer-events: none;
+}
+
+#hud > div {
+  min-width: 82px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: rgba(12, 16, 20, 0.62);
+}
+
+#hud strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 1.1rem;
+}
+
+#mini-map {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 132px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(10, 16, 18, 0.56);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#mini-map .road {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+#mini-map .horizontal {
+  left: 0;
+  right: 0;
+  top: 55%;
+  height: 12px;
+}
+
+#mini-map .vertical {
+  top: 0;
+  bottom: 0;
+  left: 46%;
+  width: 12px;
+}
+
+#mini-map::before {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border: 9px solid rgba(255, 255, 255, 0.17);
+  border-radius: 22px;
+}
+
+#mini-map::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 18px;
+  width: 34px;
+  height: 26px;
+  border: 7px solid rgba(255, 255, 255, 0.2);
+  border-radius: 40% 55% 45% 55%;
+  transform: rotate(-15deg);
+}
+
+.dot,
+#player-dot {
+  position: absolute;
+  width: 8px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.dot.city {
+  left: 48%;
+  top: 48%;
+  background: #7bdff2;
+}
+
+.dot.track {
+  left: 79%;
+  top: 26%;
+  background: #ff595e;
+}
+
+.dot.desert {
+  left: 19%;
+  top: 78%;
+  background: #ffca3a;
+}
+
+#player-dot {
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 660px) {
+  #garage {
+    align-items: start;
+    overflow-y: auto;
+  }
+
+  .garage-panel {
+    margin: 84px 0 18px;
+    padding: 18px;
+  }
+
+  h1 {
+    margin-bottom: 14px;
+  }
+
+  .car-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .car-card {
+    min-height: 112px;
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    column-gap: 12px;
+    align-items: center;
+  }
+
+  .mini-car {
+    grid-row: span 2;
+    height: 70px;
+    margin-bottom: 0;
+  }
+
+  #hud {
+    right: 10px;
+    left: 10px;
+    top: 10px;
+  }
+
+  #hud > div {
+    flex: 1 1 calc(50% - 8px);
+    min-width: 0;
+  }
+
+  #mini-map {
+    width: 104px;
+    right: 10px;
+    bottom: 10px;
+  }
+
+}

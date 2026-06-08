@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lite City Driver</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main id="game-shell">
+      <canvas id="game"></canvas>
+
+      <section id="garage" aria-label="Car selection">
+        <div class="garage-panel">
+          <p class="eyebrow">Lite City Driver</p>
+          <h1>Pick a ride</h1>
+          <div class="car-grid" id="car-grid"></div>
+          <button id="start-game" type="button">Start drive</button>
+        </div>
+      </section>
+
+      <div id="hud" aria-live="polite">
+        <div>
+          <span class="label">Speed</span>
+          <strong id="speed">0</strong>
+        </div>
+        <div>
+          <span class="label">Area</span>
+          <strong id="area">Garage</strong>
+        </div>
+        <div>
+          <span class="label">FPS</span>
+          <strong id="fps">60</strong>
+        </div>
+        <div>
+          <span class="label">Time</span>
+          <strong id="time">Day</strong>
+        </div>
+      </div>
+
+      <div id="mini-map" aria-hidden="true">
+        <div class="road horizontal"></div>
+        <div class="road vertical"></div>
+        <div class="dot city"></div>
+        <div class="dot track"></div>
+        <div class="dot desert"></div>
+        <div id="player-dot"></div>
+      </div>
+
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
